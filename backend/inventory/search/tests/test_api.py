@@ -1,6 +1,6 @@
 from django.test import TestCase
 
-from inventory.models import Category, Tag
+from inventory.models import Category, Product, Tag
 
 
 class CatalogApiTests(TestCase):
@@ -44,6 +44,26 @@ class CatalogApiTests(TestCase):
             "Rainproof EMT coupling", "Rainproof box connector",
             "Stainless EMT coupling", "Zinc EMT coupling",
         ])
+
+    def test_description_matches_stemmed_terms_in_any_order(self):
+        category = Category.objects.get(name="Lighting")
+        matching = Product.objects.create(name="Site light", description="Mounted beacon", category=category)
+        Product.objects.create(name="Beacon mount", description="Fixed bracket", category=category)
+        results = self.client.get("/api/products/", {"q": "BEACONS mount"}).json()["results"]
+        self.assertEqual([item["id"] for item in results], [matching.pk])
+
+        matching.description = "Replacement bracket"
+        matching.save()
+        self.assertEqual(self.client.get("/api/products/", {"q": "beacons mount"}).json()["results"], [])
+
+    def test_description_results_sort_by_rank_then_name(self):
+        category = Category.objects.get(name="Lighting")
+        for name, description in [
+            ("Alpha", "beacon"), ("Beta", "beacon"), ("Zulu", "beacon beacon beacon"),
+        ]:
+            Product.objects.create(name=name, description=description, category=category)
+        results = self.client.get("/api/products/", {"q": "beacon"}).json()["results"]
+        self.assertEqual([item["name"] for item in results], ["Zulu", "Alpha", "Beta"])
 
     def test_invalid_and_empty_results(self):
         for query in ({"tag_group": "1,"}, {"category": "-1"}):

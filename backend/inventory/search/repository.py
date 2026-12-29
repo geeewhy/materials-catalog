@@ -1,11 +1,16 @@
+from django.contrib.postgres.search import SearchQuery, SearchRank, SearchVector
 from django.db.models import Exists, OuterRef, Q, Subquery
 
 from inventory.models import Category, Product
 
 
 def matching_products(products, criteria):
+    ordering = ["name", "pk"]
     if criteria.description:
-        products = products.filter(description__icontains=criteria.description)
+        vector = SearchVector("description", config="english")
+        query = SearchQuery(criteria.description, config="english")
+        products = products.alias(document=vector, relevance=SearchRank(vector, query)).filter(document=query)
+        ordering.insert(0, "-relevance")
     if criteria.category_id is not None:
         root = Category.objects.filter(pk=criteria.category_id)
         products = products.filter(
@@ -20,4 +25,4 @@ def matching_products(products, criteria):
         for tag_id in group:
             required &= Q(Exists(membership.filter(tag_id=tag_id)))
         alternatives |= required
-    return products.filter(alternatives).select_related("category").prefetch_related("tags").order_by("name", "pk")
+    return products.filter(alternatives).select_related("category").prefetch_related("tags").order_by(*ordering)
