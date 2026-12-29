@@ -1,0 +1,23 @@
+from django.db.models import Exists, OuterRef, Q, Subquery
+
+from inventory.models import Category, Product
+
+
+def matching_products(products, criteria):
+    if criteria.description:
+        products = products.filter(description__icontains=criteria.description)
+    if criteria.category_id is not None:
+        root = Category.objects.filter(pk=criteria.category_id)
+        products = products.filter(
+            category__tree_id=Subquery(root.values("tree_id")),
+            category__lft__gte=Subquery(root.values("lft")),
+            category__lft__lte=Subquery(root.values("rght")),
+        )
+    membership = Product.tags.through.objects.filter(product_id=OuterRef("pk"))
+    alternatives = Q()
+    for group in criteria.tag_groups:
+        required = Q()
+        for tag_id in group:
+            required &= Q(Exists(membership.filter(tag_id=tag_id)))
+        alternatives |= required
+    return products.filter(alternatives).select_related("category").prefetch_related("tags").order_by("name", "pk")
