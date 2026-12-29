@@ -20,6 +20,10 @@ docker compose exec backend python manage.py loaddata sample_catalog
 
 The fixture contains 6 categories, 10 tags and 20 products. Load it before making catalog edits because fixture IDs identify existing records. To exercise search, select **Conduit fittings**, enter **compression**, and select **Outdoor** and **Steel**. Add **Corrosion-resistant** as an alternative. This returns four products, including the stainless EMT coupling only once.
 
+## Description search
+
+PostgreSQL matches all meaningful words in the query against product descriptions using English stemming. Word order is flexible. For example, `couplings compression` matches “compression coupling”. Results sort by relevance, then product name and ID. Browsing without a description query sorts by name and ID. A GIN expression index supports the description lookup.
+
 ## Category hierarchy
 
 Categories use nested sets by default. The parent foreign key records the immediate parent, and django-mptt maintains the bounds for subtree lookups. The category filter is designed to include the selected category and all descendants.
