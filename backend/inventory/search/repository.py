@@ -4,11 +4,22 @@ from django.db.models import Exists, OuterRef, Q, Subquery
 from inventory.models import Category, Product
 
 
+def description_query(text):
+    words = text.rsplit(maxsplit=1)
+    last = words[-1]
+    if not last.isalnum():
+        return SearchQuery(text, config="english")
+    prefix = SearchQuery(f"{last}:*", config="english", search_type="raw")
+    if len(words) == 1:
+        return prefix
+    return SearchQuery(words[0], config="english") & prefix
+
+
 def matching_products(products, criteria):
     ordering = ["name", "pk"]
     if criteria.description:
         vector = SearchVector("description", config="english")
-        query = SearchQuery(criteria.description, config="english")
+        query = description_query(criteria.description)
         products = products.alias(document=vector, relevance=SearchRank(vector, query)).filter(document=query)
         ordering.insert(0, "-relevance")
     if criteria.category_id is not None:

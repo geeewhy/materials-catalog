@@ -56,6 +56,18 @@ class CatalogApiTests(TestCase):
         matching.save()
         self.assertEqual(self.client.get("/api/products/", {"q": "beacons mount"}).json()["results"], [])
 
+    def test_last_word_matches_description_prefix(self):
+        def names(query):
+            response = self.client.get("/api/products/", {"q": query})
+            return {product["name"] for product in response.json()["results"]}
+
+        self.assertEqual(names("connect"), {
+            "Aluminum box connector", "Flexible conduit connector",
+            "Insulated throat connector", "Rainproof box connector",
+        })
+        self.assertEqual(names("aluminum conn"), {"Aluminum box connector"})
+        self.assertEqual(names("aluminum | conn"), {"Aluminum box connector"})
+
     def test_description_results_sort_by_rank_then_name(self):
         category = Category.objects.get(name="Lighting")
         for name, description in [
