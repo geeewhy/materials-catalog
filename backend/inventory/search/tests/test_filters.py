@@ -26,6 +26,7 @@ class TagFilterTests(TestCase):
     def test_all_tags_in_a_group_are_required(self):
         criteria = SearchCriteria("", None, ((self.steel.pk, self.outdoor.pk),))
         matches = matching_products(Product.objects.all(), criteria)
+
         self.assertCountEqual(matches, [self.both, self.overlap])
 
     def test_alternatives_return_the_union_within_the_callers_scope(self):
@@ -33,5 +34,6 @@ class TagFilterTests(TestCase):
         criteria = SearchCriteria("", None, groups)
         all_products = matching_products(Product.objects.all(), criteria)
         available = matching_products(Product.objects.filter(stock__gt=0), criteria)
+
         self.assertCountEqual(all_products, [self.both, self.alternative, self.overlap])
         self.assertCountEqual(available, [self.both, self.overlap])

@@ -1,20 +1,25 @@
 from django.http import JsonResponse
 from django.views.decorators.http import require_GET
 
+from api.errors import handle_validation_errors
 from inventory.models import Category, Product, Tag
 
-from .criteria import SearchCriteria, parse_id
+from .criteria import InvalidFilterId, SearchCriteria, SearchTermTooShort, parse_id
 from .repository import in_category, matching_products
 
 
+SEARCH_VALIDATION_ERRORS = {
+    InvalidFilterId: {},
+    SearchTermTooShort: {"code": "search_term_too_short", "field": "q"},
+}
+
+
 @require_GET
+@handle_validation_errors(SEARCH_VALIDATION_ERRORS)
 def filters(request):
     tags = Tag.objects.all()
     if "category" in request.GET:
-        try:
-            category_id = parse_id(request.GET["category"])
-        except ValueError as error:
-            return JsonResponse({"error": str(error)}, status=400)
+        category_id = parse_id(request.GET["category"])
         branch = in_category(Product.objects.all(), category_id)
         tags = tags.filter(products__in=branch).distinct()
     return JsonResponse({
@@ -35,10 +40,8 @@ def product_summary(product):
 
 
 @require_GET
+@handle_validation_errors(SEARCH_VALIDATION_ERRORS)
 def products(request):
-    try:
-        criteria = SearchCriteria.from_params(request.GET)
-    except ValueError as error:
-        return JsonResponse({"error": str(error)}, status=400)
+    criteria = SearchCriteria.from_params(request.GET)
     matches = matching_products(Product.objects.all(), criteria)
     return JsonResponse({"results": [product_summary(product) for product in matches]})

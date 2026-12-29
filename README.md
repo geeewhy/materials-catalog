@@ -31,3 +31,13 @@ The tests use a separate PostgreSQL database. To check the frontend build, run `
 ## AI assistance
 
 Codex generated the Docker setup, Django models and admin, PostgreSQL search queries, catalog API, Svelte UI, sample data, and tests.
+
+## Technical decisions I directed
+
+- I separated catalog maintenance from search so each workflow can define which products are eligible and reuse the same filtering rules.
+- I kept search in a dedicated package behind the catalog API so it can become a shared Django app or switch providers without requiring changes from API consumers.
+- I chose nested-set categories so buyers can browse a material family across manufacturers. This favors frequent browsing when the category structure changes infrequently.
+- I added a stock count so a workflow can find products on hand while the storefront shows the full catalog.
+- I chose PostgreSQL full-text search to rank results by relevance and asked for prefix matching so typing `connect` finds `connector`.
+- I kept the Svelte UI minimal so buyers can refine a search on one page. Results update as they type, tag choices follow the selected category, and grouped tags let buyers express alternatives.
+- I chose Docker Compose so the app runs with one command and asked for separate model, filter, and API tests so failures are easier to trace.

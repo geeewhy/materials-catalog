@@ -33,7 +33,9 @@ class CatalogApiTests(TestCase):
     def test_listing_fetches_categories_and_tags_in_two_queries(self):
         with self.assertNumQueries(2):
             results = self.client.get("/api/products/").json()["results"]
+
         lamp = next(item for item in results if item["name"] == "Area work light")
+
         self.assertEqual(lamp["category"]["name"], "Lighting")
         self.assertCountEqual(
             [tag["name"] for tag in lamp["tags"]],
@@ -44,6 +46,7 @@ class CatalogApiTests(TestCase):
         category = Category.objects.get(name="Conduit fittings")
         response = self.client.get("/api/products/", {"category": category.pk})
         names = {product["name"] for product in response.json()["results"]}
+
         self.assertIn("EMT locknut", names)
         self.assertIn("Rainproof EMT coupling", names)
         self.assertNotIn("Inspection lamp", names)
@@ -56,6 +59,7 @@ class CatalogApiTests(TestCase):
             "tag_group": [f"{ids['Outdoor']},{ids['Steel']}", str(ids["Corrosion-resistant"])],
         }
         results = self.client.get("/api/products/", params).json()["results"]
+
         self.assertCountEqual([item["name"] for item in results], [
             "Rainproof EMT coupling", "Rainproof box connector",
             "Stainless EMT coupling", "Zinc EMT coupling",
@@ -91,7 +95,24 @@ class CatalogApiTests(TestCase):
         ]:
             Product.objects.create(name=name, description=description, category=category)
         results = self.client.get("/api/products/", {"q": "beacon"}).json()["results"]
+
         self.assertEqual([item["name"] for item in results], ["Zulu", "Alpha", "Beta"])
+
+    def test_minimum_description_length(self):
+        for term in ["x", " ab "]:
+            with self.subTest(term=term):
+                response = self.client.get("/api/products/", {"q": term})
+                self.assertEqual(response.status_code, 400)
+                self.assertEqual(response.json(), {
+                    "field": "q",
+                    "code": "search_term_too_short",
+                    "error": "Enter at least 3 characters to search descriptions.",
+                })
+        for term in ["", "   ", " con "]:
+            with self.subTest(term=term):
+                response = self.client.get("/api/products/", {"q": term})
+                self.assertEqual(response.status_code, 200)
+                self.assertTrue(response.json()["results"])
 
     def test_invalid_and_empty_results(self):
         for query in ({"tag_group": "1,"}, {"category": "-1"}):

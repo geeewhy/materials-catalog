@@ -26,18 +26,22 @@ def in_category(products, category_id):
 
 def matching_products(products, criteria):
     ordering = ["name", "pk"]
+
     if criteria.description:
         vector = SearchVector("description", config="english")
         query = description_query(criteria.description)
         products = products.alias(document=vector, relevance=SearchRank(vector, query)).filter(document=query)
         ordering.insert(0, "-relevance")
+
     if criteria.category_id is not None:
         products = in_category(products, criteria.category_id)
     membership = Product.tags.through.objects.filter(product_id=OuterRef("pk"))
     alternatives = Q()
+
     for group in criteria.tag_groups:
         required = Q()
         for tag_id in group:
             required &= Q(Exists(membership.filter(tag_id=tag_id)))
         alternatives |= required
+
     return products.filter(alternatives).select_related("category").prefetch_related("tags").order_by(*ordering)

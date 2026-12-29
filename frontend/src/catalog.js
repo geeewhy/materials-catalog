@@ -1,6 +1,9 @@
 export async function getJSON(url, signal) {
   const response = await fetch(url, { signal });
-  if (!response.ok) throw new Error('Could not load the catalog. Check your filters and try again.');
+  if (!response.ok) {
+    const body = response.status === 400 ? await response.json().catch(() => null) : null;
+    throw new Error(body?.error || 'Could not load the catalog. Check your filters and try again.');
+  }
   return response.json();
 }
 
