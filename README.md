@@ -8,7 +8,7 @@ docker compose up --build --wait
 
 Open [the catalog](http://localhost:15173) or [Django admin](http://localhost:15173/admin/). Local Compose opens admin directly as a catalog maintainer. To use password login, set `LOCAL_ADMIN_PASSTHROUGH=0` in .env, run `docker compose up -d`, and create a user with `docker compose exec backend python manage.py createsuperuser`. Migrations run at startup. PostgreSQL data persists in the ignored .local/postgres directory. Stop the services with `docker compose down`.
 
-Run the frontend build with `docker compose exec frontend npm run build` and Django checks with `docker compose exec backend python manage.py check`.
+Run the frontend build with `docker compose exec frontend npm run build` and Django checks with `docker compose exec backend python manage.py check`. Run the catalog regression tests with `docker compose exec backend python manage.py test inventory`. They load the sample catalog into a temporary PostgreSQL test database.
 
 ## Sample catalog
 
@@ -30,7 +30,7 @@ Each product tracks total units on hand in a nonnegative stock field. Maintainer
 
 ## AI assistance
 
-Codex generated the initial local development scaffold, including Compose, Dockerfiles, Django configuration and readiness endpoint, Svelte status page, proxy configuration and setup instructions. Codex also generated the tag model and product relationship, search queries and API, and catalog filter UI.
+Codex generated the initial local development scaffold, including Compose, Dockerfiles, Django configuration and readiness endpoint, Svelte status page, proxy configuration and setup instructions. Codex also generated the tag model and product relationship, search queries and API, catalog filter UI, sample catalog entries and search regression tests.
 
 Codex also added the Category model, initial migration and admin registration using django-mptt for the category hierarchy. Codex added the Product model, stock field, migration and product admin.
 
