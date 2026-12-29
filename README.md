@@ -14,7 +14,9 @@ To override local defaults, copy `.env.example` to `.env`, edit it, and rerun Co
 
 ## Seed data
 
-Run once on a fresh database, before editing products in admin:
+In Django admin, open **Products → Seed sample catalog** to populate an empty catalog. **Reset catalog** asks for confirmation before replacing all catalog data with the samples. **Truncate catalog** asks for confirmation and empties the catalog, ready to seed again.
+
+To seed a fresh database from the command line:
 
 ```sh
 docker compose exec backend python manage.py loaddata sample_catalog

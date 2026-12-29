@@ -1,0 +1,18 @@
+{% extends "admin/change_list.html" %}
+{% load static %}
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'inventory/catalog-tools.css' %}">
+{% endblock %}
+{% block object-tools-items %}
+  {% if can_seed %}
+    <li><form method="post" action="{% url 'admin:inventory_product_seed' %}">{% csrf_token %}<button class="catalog-tool" type="submit">Seed sample catalog</button></form></li>
+  {% endif %}
+  {% if can_reset %}
+    <li><a class="catalog-tool catalog-reset" href="{% url 'admin:inventory_product_reset' %}">Reset catalog</a></li>
+  {% endif %}
+  {% if can_truncate %}
+    <li><a class="catalog-tool catalog-reset" href="{% url 'admin:inventory_product_truncate' %}">Truncate catalog</a></li>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}

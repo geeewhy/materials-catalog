@@ -1,0 +1,40 @@
+.object-tools form {
+    margin: 0;
+    padding: 0;
+}
+
+.object-tools .catalog-tool {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 26px;
+    margin: 0;
+    padding: 4px 12px;
+    border: 0;
+    border-radius: 15px;
+    background: #792de2;
+    color: white;
+    font: 600 0.75rem/1.5 var(--font-family-primary);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.object-tools .catalog-tool:hover,
+.object-tools .catalog-tool:focus-visible {
+    background: #6020bd;
+}
+
+.object-tools .catalog-tool:focus-visible {
+    outline: 2px solid var(--body-fg);
+    outline-offset: 2px;
+}
+
+.object-tools .catalog-reset {
+    background: #c62828;
+}
+
+.object-tools .catalog-reset:hover,
+.object-tools .catalog-reset:focus-visible {
+    background: #a31d1d;
+}
