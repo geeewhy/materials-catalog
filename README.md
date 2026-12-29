@@ -24,7 +24,7 @@ Run once on a fresh database, before editing products in admin:
 docker compose exec backend python manage.py loaddata sample_catalog
 ```
 
-The fixture contains 6 categories, 10 tags, and 20 products entered through admin.
+The fixture contains 6 categories, 10 tags, and 100 products entered through admin.
 
 ## Tests
 

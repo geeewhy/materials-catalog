@@ -12,7 +12,7 @@ class CatalogApiTests(TestCase):
         self.assertEqual(len(categories), 6)
         self.assertEqual(len(options["tags"]), 10)
         self.assertEqual(categories["Couplings"]["parent_id"], categories["Conduit fittings"]["id"])
-        self.assertEqual(len(self.client.get("/api/products/").json()["results"]), 20)
+        self.assertEqual(self.client.get("/api/products/").json()["total"], 100)
 
     def test_tag_options_follow_category_subtree(self):
         root = Category.objects.get(name="Conduit fittings")
@@ -47,15 +47,18 @@ class CatalogApiTests(TestCase):
         Product.objects.create(name="Extra lamp", category=category)
         first = self.client.get("/api/products/").json()
         last = self.client.get("/api/products/", {"page": 99}).json()
-        self.assertEqual((first["total"], first["pages"], len(first["results"])), (21, 2, 20))
-        self.assertEqual((last["page"], len(last["results"])), (2, 1))
+        self.assertEqual((first["total"], first["pages"], len(first["results"])), (101, 6, 20))
+        self.assertEqual((last["page"], len(last["results"])), (6, 1))
         self.assertNotIn(last["results"][0]["id"], [item["id"] for item in first["results"]])
         self.assertEqual(self.client.get("/api/products/", {"page": 0}).status_code, 400)
 
     def test_category_includes_direct_and_nested_products(self):
         category = Category.objects.get(name="Conduit fittings")
-        response = self.client.get("/api/products/", {"category": category.pk})
-        names = {product["name"] for product in response.json()["results"]}
+        response = self.client.get("/api/products/", {"category": category.pk}).json()
+        names = {product["name"] for product in response["results"]}
+        for page in range(2, response["pages"] + 1):
+            batch = self.client.get("/api/products/", {"category": category.pk, "page": page}).json()
+            names.update(item["name"] for item in batch["results"])
 
         self.assertIn("EMT locknut", names)
         self.assertIn("Rainproof EMT coupling", names)

@@ -430,5 +430,1125 @@
         8
       ]
     }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 23,
+    "fields": {
+      "name": "Rigid steel nipple · 1/2 in",
+      "description": "1/2 in. Threaded steel nipple for a short conduit run.",
+      "category": 9,
+      "stock": 0,
+      "tags": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 24,
+    "fields": {
+      "name": "Rigid steel nipple · 3/4 in",
+      "description": "3/4 in. Threaded steel nipple for a short conduit run.",
+      "category": 9,
+      "stock": 11,
+      "tags": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 25,
+    "fields": {
+      "name": "Rigid steel nipple · 1 in",
+      "description": "1 in. Threaded steel nipple for a short conduit run.",
+      "category": 9,
+      "stock": 18,
+      "tags": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 26,
+    "fields": {
+      "name": "Rigid steel nipple · 1-1/4 in",
+      "description": "1-1/4 in. Threaded steel nipple for a short conduit run.",
+      "category": 9,
+      "stock": 25,
+      "tags": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 27,
+    "fields": {
+      "name": "Rigid steel nipple · 1-1/2 in",
+      "description": "1-1/2 in. Threaded steel nipple for a short conduit run.",
+      "category": 9,
+      "stock": 32,
+      "tags": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 28,
+    "fields": {
+      "name": "Rigid steel nipple · 2 in",
+      "description": "2 in. Threaded steel nipple for a short conduit run.",
+      "category": 9,
+      "stock": 39,
+      "tags": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 29,
+    "fields": {
+      "name": "Rigid steel nipple · 2-1/2 in",
+      "description": "2-1/2 in. Threaded steel nipple for a short conduit run.",
+      "category": 9,
+      "stock": 46,
+      "tags": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 30,
+    "fields": {
+      "name": "Rigid steel nipple · 3 in",
+      "description": "3 in. Threaded steel nipple for a short conduit run.",
+      "category": 9,
+      "stock": 53,
+      "tags": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 31,
+    "fields": {
+      "name": "Rigid steel nipple · 3-1/2 in",
+      "description": "3-1/2 in. Threaded steel nipple for a short conduit run.",
+      "category": 9,
+      "stock": 60,
+      "tags": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 32,
+    "fields": {
+      "name": "Rigid steel nipple · 4 in",
+      "description": "4 in. Threaded steel nipple for a short conduit run.",
+      "category": 9,
+      "stock": 67,
+      "tags": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 33,
+    "fields": {
+      "name": "Galvanized strap · 1/2 in",
+      "description": "1/2 in. Two-hole steel strap for securing conduit.",
+      "category": 9,
+      "stock": 7,
+      "tags": [
+        5,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 34,
+    "fields": {
+      "name": "Galvanized strap · 3/4 in",
+      "description": "3/4 in. Two-hole steel strap for securing conduit.",
+      "category": 9,
+      "stock": 0,
+      "tags": [
+        5,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 35,
+    "fields": {
+      "name": "Galvanized strap · 1 in",
+      "description": "1 in. Two-hole steel strap for securing conduit.",
+      "category": 9,
+      "stock": 21,
+      "tags": [
+        5,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 36,
+    "fields": {
+      "name": "Galvanized strap · 1-1/4 in",
+      "description": "1-1/4 in. Two-hole steel strap for securing conduit.",
+      "category": 9,
+      "stock": 28,
+      "tags": [
+        5,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 37,
+    "fields": {
+      "name": "Galvanized strap · 1-1/2 in",
+      "description": "1-1/2 in. Two-hole steel strap for securing conduit.",
+      "category": 9,
+      "stock": 35,
+      "tags": [
+        5,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 38,
+    "fields": {
+      "name": "Galvanized strap · 2 in",
+      "description": "2 in. Two-hole steel strap for securing conduit.",
+      "category": 9,
+      "stock": 42,
+      "tags": [
+        5,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 39,
+    "fields": {
+      "name": "Galvanized strap · 2-1/2 in",
+      "description": "2-1/2 in. Two-hole steel strap for securing conduit.",
+      "category": 9,
+      "stock": 49,
+      "tags": [
+        5,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 40,
+    "fields": {
+      "name": "Galvanized strap · 3 in",
+      "description": "3 in. Two-hole steel strap for securing conduit.",
+      "category": 9,
+      "stock": 56,
+      "tags": [
+        5,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 41,
+    "fields": {
+      "name": "Galvanized strap · 3-1/2 in",
+      "description": "3-1/2 in. Two-hole steel strap for securing conduit.",
+      "category": 9,
+      "stock": 63,
+      "tags": [
+        5,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 42,
+    "fields": {
+      "name": "Galvanized strap · 4 in",
+      "description": "4 in. Two-hole steel strap for securing conduit.",
+      "category": 9,
+      "stock": 70,
+      "tags": [
+        5,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 43,
+    "fields": {
+      "name": "Insulating bushing · 1/2 in",
+      "description": "1/2 in. Insulated rim protects conductors at a raceway opening.",
+      "category": 9,
+      "stock": 10,
+      "tags": [
+        7,
+        10
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 44,
+    "fields": {
+      "name": "Insulating bushing · 3/4 in",
+      "description": "3/4 in. Insulated rim protects conductors at a raceway opening.",
+      "category": 9,
+      "stock": 17,
+      "tags": [
+        7,
+        10
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 45,
+    "fields": {
+      "name": "Insulating bushing · 1 in",
+      "description": "1 in. Insulated rim protects conductors at a raceway opening.",
+      "category": 9,
+      "stock": 0,
+      "tags": [
+        7,
+        10
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 46,
+    "fields": {
+      "name": "Insulating bushing · 1-1/4 in",
+      "description": "1-1/4 in. Insulated rim protects conductors at a raceway opening.",
+      "category": 9,
+      "stock": 31,
+      "tags": [
+        7,
+        10
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 47,
+    "fields": {
+      "name": "Insulating bushing · 1-1/2 in",
+      "description": "1-1/2 in. Insulated rim protects conductors at a raceway opening.",
+      "category": 9,
+      "stock": 38,
+      "tags": [
+        7,
+        10
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 48,
+    "fields": {
+      "name": "Insulating bushing · 2 in",
+      "description": "2 in. Insulated rim protects conductors at a raceway opening.",
+      "category": 9,
+      "stock": 45,
+      "tags": [
+        7,
+        10
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 49,
+    "fields": {
+      "name": "Insulating bushing · 2-1/2 in",
+      "description": "2-1/2 in. Insulated rim protects conductors at a raceway opening.",
+      "category": 9,
+      "stock": 52,
+      "tags": [
+        7,
+        10
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 50,
+    "fields": {
+      "name": "Insulating bushing · 3 in",
+      "description": "3 in. Insulated rim protects conductors at a raceway opening.",
+      "category": 9,
+      "stock": 59,
+      "tags": [
+        7,
+        10
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 51,
+    "fields": {
+      "name": "Insulating bushing · 3-1/2 in",
+      "description": "3-1/2 in. Insulated rim protects conductors at a raceway opening.",
+      "category": 9,
+      "stock": 66,
+      "tags": [
+        7,
+        10
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 52,
+    "fields": {
+      "name": "Insulating bushing · 4 in",
+      "description": "4 in. Insulated rim protects conductors at a raceway opening.",
+      "category": 9,
+      "stock": 6,
+      "tags": [
+        7,
+        10
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 53,
+    "fields": {
+      "name": "Threaded steel sleeve · 1/2 in",
+      "description": "1/2 in. Threaded steel sleeve joins rigid conduit sections.",
+      "category": 10,
+      "stock": 13,
+      "tags": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 54,
+    "fields": {
+      "name": "Threaded steel sleeve · 3/4 in",
+      "description": "3/4 in. Threaded steel sleeve joins rigid conduit sections.",
+      "category": 10,
+      "stock": 20,
+      "tags": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 55,
+    "fields": {
+      "name": "Threaded steel sleeve · 1 in",
+      "description": "1 in. Threaded steel sleeve joins rigid conduit sections.",
+      "category": 10,
+      "stock": 27,
+      "tags": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 56,
+    "fields": {
+      "name": "Threaded steel sleeve · 1-1/4 in",
+      "description": "1-1/4 in. Threaded steel sleeve joins rigid conduit sections.",
+      "category": 10,
+      "stock": 0,
+      "tags": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 57,
+    "fields": {
+      "name": "Threaded steel sleeve · 1-1/2 in",
+      "description": "1-1/2 in. Threaded steel sleeve joins rigid conduit sections.",
+      "category": 10,
+      "stock": 41,
+      "tags": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 58,
+    "fields": {
+      "name": "Threaded steel sleeve · 2 in",
+      "description": "2 in. Threaded steel sleeve joins rigid conduit sections.",
+      "category": 10,
+      "stock": 48,
+      "tags": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 59,
+    "fields": {
+      "name": "Threaded steel sleeve · 2-1/2 in",
+      "description": "2-1/2 in. Threaded steel sleeve joins rigid conduit sections.",
+      "category": 10,
+      "stock": 55,
+      "tags": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 60,
+    "fields": {
+      "name": "Threaded steel sleeve · 3 in",
+      "description": "3 in. Threaded steel sleeve joins rigid conduit sections.",
+      "category": 10,
+      "stock": 62,
+      "tags": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 61,
+    "fields": {
+      "name": "Threaded steel sleeve · 3-1/2 in",
+      "description": "3-1/2 in. Threaded steel sleeve joins rigid conduit sections.",
+      "category": 10,
+      "stock": 69,
+      "tags": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 62,
+    "fields": {
+      "name": "Threaded steel sleeve · 4 in",
+      "description": "4 in. Threaded steel sleeve joins rigid conduit sections.",
+      "category": 10,
+      "stock": 9,
+      "tags": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 63,
+    "fields": {
+      "name": "Masonry drill bit · 4 mm",
+      "description": "4 mm. Carbide-tipped bit for drilling anchor holes in masonry.",
+      "category": 13,
+      "stock": 16,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 64,
+    "fields": {
+      "name": "Masonry drill bit · 5 mm",
+      "description": "5 mm. Carbide-tipped bit for drilling anchor holes in masonry.",
+      "category": 13,
+      "stock": 23,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 65,
+    "fields": {
+      "name": "Masonry drill bit · 6 mm",
+      "description": "6 mm. Carbide-tipped bit for drilling anchor holes in masonry.",
+      "category": 13,
+      "stock": 30,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 66,
+    "fields": {
+      "name": "Masonry drill bit · 7 mm",
+      "description": "7 mm. Carbide-tipped bit for drilling anchor holes in masonry.",
+      "category": 13,
+      "stock": 37,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 67,
+    "fields": {
+      "name": "Masonry drill bit · 8 mm",
+      "description": "8 mm. Carbide-tipped bit for drilling anchor holes in masonry.",
+      "category": 13,
+      "stock": 0,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 68,
+    "fields": {
+      "name": "Masonry drill bit · 9 mm",
+      "description": "9 mm. Carbide-tipped bit for drilling anchor holes in masonry.",
+      "category": 13,
+      "stock": 51,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 69,
+    "fields": {
+      "name": "Masonry drill bit · 10 mm",
+      "description": "10 mm. Carbide-tipped bit for drilling anchor holes in masonry.",
+      "category": 13,
+      "stock": 58,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 70,
+    "fields": {
+      "name": "Masonry drill bit · 11 mm",
+      "description": "11 mm. Carbide-tipped bit for drilling anchor holes in masonry.",
+      "category": 13,
+      "stock": 65,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 71,
+    "fields": {
+      "name": "Masonry drill bit · 12 mm",
+      "description": "12 mm. Carbide-tipped bit for drilling anchor holes in masonry.",
+      "category": 13,
+      "stock": 5,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 72,
+    "fields": {
+      "name": "Masonry drill bit · 13 mm",
+      "description": "13 mm. Carbide-tipped bit for drilling anchor holes in masonry.",
+      "category": 13,
+      "stock": 12,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 73,
+    "fields": {
+      "name": "Nut driver · 4 mm",
+      "description": "4 mm. Hex nut driver for tightening fasteners on site.",
+      "category": 13,
+      "stock": 19,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 74,
+    "fields": {
+      "name": "Nut driver · 5 mm",
+      "description": "5 mm. Hex nut driver for tightening fasteners on site.",
+      "category": 13,
+      "stock": 26,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 75,
+    "fields": {
+      "name": "Nut driver · 6 mm",
+      "description": "6 mm. Hex nut driver for tightening fasteners on site.",
+      "category": 13,
+      "stock": 33,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 76,
+    "fields": {
+      "name": "Nut driver · 7 mm",
+      "description": "7 mm. Hex nut driver for tightening fasteners on site.",
+      "category": 13,
+      "stock": 40,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 77,
+    "fields": {
+      "name": "Nut driver · 8 mm",
+      "description": "8 mm. Hex nut driver for tightening fasteners on site.",
+      "category": 13,
+      "stock": 47,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 78,
+    "fields": {
+      "name": "Nut driver · 9 mm",
+      "description": "9 mm. Hex nut driver for tightening fasteners on site.",
+      "category": 13,
+      "stock": 0,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 79,
+    "fields": {
+      "name": "Nut driver · 10 mm",
+      "description": "10 mm. Hex nut driver for tightening fasteners on site.",
+      "category": 13,
+      "stock": 61,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 80,
+    "fields": {
+      "name": "Nut driver · 11 mm",
+      "description": "11 mm. Hex nut driver for tightening fasteners on site.",
+      "category": 13,
+      "stock": 68,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 81,
+    "fields": {
+      "name": "Nut driver · 12 mm",
+      "description": "12 mm. Hex nut driver for tightening fasteners on site.",
+      "category": 13,
+      "stock": 8,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 82,
+    "fields": {
+      "name": "Nut driver · 13 mm",
+      "description": "13 mm. Hex nut driver for tightening fasteners on site.",
+      "category": 13,
+      "stock": 15,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 83,
+    "fields": {
+      "name": "Hex socket · 4 mm",
+      "description": "4 mm. Metric socket for cabinet and equipment fasteners.",
+      "category": 13,
+      "stock": 22,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 84,
+    "fields": {
+      "name": "Hex socket · 5 mm",
+      "description": "5 mm. Metric socket for cabinet and equipment fasteners.",
+      "category": 13,
+      "stock": 29,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 85,
+    "fields": {
+      "name": "Hex socket · 6 mm",
+      "description": "6 mm. Metric socket for cabinet and equipment fasteners.",
+      "category": 13,
+      "stock": 36,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 86,
+    "fields": {
+      "name": "Hex socket · 7 mm",
+      "description": "7 mm. Metric socket for cabinet and equipment fasteners.",
+      "category": 13,
+      "stock": 43,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 87,
+    "fields": {
+      "name": "Hex socket · 8 mm",
+      "description": "8 mm. Metric socket for cabinet and equipment fasteners.",
+      "category": 13,
+      "stock": 50,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 88,
+    "fields": {
+      "name": "Hex socket · 9 mm",
+      "description": "9 mm. Metric socket for cabinet and equipment fasteners.",
+      "category": 13,
+      "stock": 57,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 89,
+    "fields": {
+      "name": "Hex socket · 10 mm",
+      "description": "10 mm. Metric socket for cabinet and equipment fasteners.",
+      "category": 13,
+      "stock": 0,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 90,
+    "fields": {
+      "name": "Hex socket · 11 mm",
+      "description": "11 mm. Metric socket for cabinet and equipment fasteners.",
+      "category": 13,
+      "stock": 4,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 91,
+    "fields": {
+      "name": "Hex socket · 12 mm",
+      "description": "12 mm. Metric socket for cabinet and equipment fasteners.",
+      "category": 13,
+      "stock": 11,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 92,
+    "fields": {
+      "name": "Hex socket · 13 mm",
+      "description": "13 mm. Metric socket for cabinet and equipment fasteners.",
+      "category": 13,
+      "stock": 18,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 93,
+    "fields": {
+      "name": "Heat-shrink sleeve · 4 mm",
+      "description": "4 mm. Heat-shrink tubing for insulating wire terminations.",
+      "category": 8,
+      "stock": 25,
+      "tags": [
+        7,
+        10
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 94,
+    "fields": {
+      "name": "Heat-shrink sleeve · 5 mm",
+      "description": "5 mm. Heat-shrink tubing for insulating wire terminations.",
+      "category": 8,
+      "stock": 32,
+      "tags": [
+        7,
+        10
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 95,
+    "fields": {
+      "name": "Heat-shrink sleeve · 6 mm",
+      "description": "6 mm. Heat-shrink tubing for insulating wire terminations.",
+      "category": 8,
+      "stock": 39,
+      "tags": [
+        7,
+        10
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 96,
+    "fields": {
+      "name": "Heat-shrink sleeve · 7 mm",
+      "description": "7 mm. Heat-shrink tubing for insulating wire terminations.",
+      "category": 8,
+      "stock": 46,
+      "tags": [
+        7,
+        10
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 97,
+    "fields": {
+      "name": "Heat-shrink sleeve · 8 mm",
+      "description": "8 mm. Heat-shrink tubing for insulating wire terminations.",
+      "category": 8,
+      "stock": 53,
+      "tags": [
+        7,
+        10
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 98,
+    "fields": {
+      "name": "Heat-shrink sleeve · 9 mm",
+      "description": "9 mm. Heat-shrink tubing for insulating wire terminations.",
+      "category": 8,
+      "stock": 60,
+      "tags": [
+        7,
+        10
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 99,
+    "fields": {
+      "name": "Heat-shrink sleeve · 10 mm",
+      "description": "10 mm. Heat-shrink tubing for insulating wire terminations.",
+      "category": 8,
+      "stock": 67,
+      "tags": [
+        7,
+        10
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 100,
+    "fields": {
+      "name": "Heat-shrink sleeve · 11 mm",
+      "description": "11 mm. Heat-shrink tubing for insulating wire terminations.",
+      "category": 8,
+      "stock": 0,
+      "tags": [
+        7,
+        10
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 101,
+    "fields": {
+      "name": "Heat-shrink sleeve · 12 mm",
+      "description": "12 mm. Heat-shrink tubing for insulating wire terminations.",
+      "category": 8,
+      "stock": 14,
+      "tags": [
+        7,
+        10
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 102,
+    "fields": {
+      "name": "Heat-shrink sleeve · 13 mm",
+      "description": "13 mm. Heat-shrink tubing for insulating wire terminations.",
+      "category": 8,
+      "stock": 21,
+      "tags": [
+        7,
+        10
+      ]
+    }
   }
 ]
