@@ -17,6 +17,16 @@ class CatalogSearchTests(TestCase):
         self.assertEqual(categories["Couplings"]["parent_id"], categories["Conduit fittings"]["id"])
         self.assertEqual(len(self.client.get("/api/products/").json()["results"]), 20)
 
+    def test_listing_fetches_categories_and_tags_in_two_queries(self):
+        with self.assertNumQueries(2):
+            results = self.client.get("/api/products/").json()["results"]
+        lamp = next(item for item in results if item["name"] == "Area work light")
+        self.assertEqual(lamp["category"]["name"], "Lighting")
+        self.assertCountEqual(
+            [tag["name"] for tag in lamp["tags"]],
+            ["Outdoor", "Rechargeable", "LED", "Portable"],
+        )
+
     def test_category_includes_direct_and_nested_products(self):
         category = Category.objects.get(name="Conduit fittings")
         response = self.client.get("/api/products/", {"category": category.pk})
