@@ -14,6 +14,22 @@ class CatalogApiTests(TestCase):
         self.assertEqual(categories["Couplings"]["parent_id"], categories["Conduit fittings"]["id"])
         self.assertEqual(len(self.client.get("/api/products/").json()["results"]), 20)
 
+    def test_tag_options_follow_category_subtree(self):
+        root = Category.objects.get(name="Conduit fittings")
+        child = Category.objects.get(name="Couplings")
+        empty = Category.objects.create(name="Empty branch")
+
+        def options(category):
+            response = self.client.get("/api/catalog/filters/", {"category": category.pk})
+            return [tag["name"] for tag in response.json()["tags"]]
+
+        self.assertCountEqual(options(root), [
+            "Steel", "Compression", "Outdoor", "Indoor", "Insulated", "Corrosion-resistant", "Aluminum",
+        ])
+        self.assertNotIn("Insulated", options(child))
+        self.assertEqual(options(empty), [])
+        self.assertEqual(self.client.get("/api/catalog/filters/", {"category": "abc"}).status_code, 400)
+
     def test_listing_fetches_categories_and_tags_in_two_queries(self):
         with self.assertNumQueries(2):
             results = self.client.get("/api/products/").json()["results"]

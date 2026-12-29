@@ -3,15 +3,23 @@ from django.views.decorators.http import require_GET
 
 from inventory.models import Category, Product, Tag
 
-from .criteria import SearchCriteria
-from .repository import matching_products
+from .criteria import SearchCriteria, parse_id
+from .repository import in_category, matching_products
 
 
 @require_GET
 def filters(request):
+    tags = Tag.objects.all()
+    if "category" in request.GET:
+        try:
+            category_id = parse_id(request.GET["category"])
+        except ValueError as error:
+            return JsonResponse({"error": str(error)}, status=400)
+        branch = in_category(Product.objects.all(), category_id)
+        tags = tags.filter(products__in=branch).distinct()
     return JsonResponse({
         "categories": list(Category.objects.values("id", "name", "parent_id")),
-        "tags": list(Tag.objects.values("id", "name")),
+        "tags": list(tags.values("id", "name")),
     })
 
 

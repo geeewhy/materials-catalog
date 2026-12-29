@@ -15,6 +15,15 @@ def description_query(text):
     return SearchQuery(words[0], config="english") & prefix
 
 
+def in_category(products, category_id):
+    root = Category.objects.filter(pk=category_id)
+    return products.filter(
+        category__tree_id=Subquery(root.values("tree_id")),
+        category__lft__gte=Subquery(root.values("lft")),
+        category__lft__lte=Subquery(root.values("rght")),
+    )
+
+
 def matching_products(products, criteria):
     ordering = ["name", "pk"]
     if criteria.description:
@@ -23,12 +32,7 @@ def matching_products(products, criteria):
         products = products.alias(document=vector, relevance=SearchRank(vector, query)).filter(document=query)
         ordering.insert(0, "-relevance")
     if criteria.category_id is not None:
-        root = Category.objects.filter(pk=criteria.category_id)
-        products = products.filter(
-            category__tree_id=Subquery(root.values("tree_id")),
-            category__lft__gte=Subquery(root.values("lft")),
-            category__lft__lte=Subquery(root.values("rght")),
-        )
+        products = in_category(products, criteria.category_id)
     membership = Product.tags.through.objects.filter(product_id=OuterRef("pk"))
     alternatives = Q()
     for group in criteria.tag_groups:
