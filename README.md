@@ -10,6 +10,16 @@ Open [the catalog](http://localhost:15173) or [Django admin](http://localhost:15
 
 Run the frontend build with `docker compose exec frontend npm run build` and Django checks with `docker compose exec backend python manage.py check`.
 
+## Sample catalog
+
+On a fresh database, load the catalog entered through Django admin:
+
+```sh
+docker compose exec backend python manage.py loaddata sample_catalog
+```
+
+The fixture contains 6 categories, 10 tags and 20 products. Load it before making catalog edits because fixture IDs identify existing records. To exercise search, select **Conduit fittings**, enter **compression**, and select **Outdoor** and **Steel**. Add **Corrosion-resistant** as an alternative. This returns four products, including the stainless EMT coupling only once.
+
 ## Category hierarchy
 
 Categories use nested sets by default. The parent foreign key records the immediate parent, and django-mptt maintains the bounds for subtree lookups. The category filter is designed to include the selected category and all descendants.

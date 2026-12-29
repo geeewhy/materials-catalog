@@ -1,0 +1,434 @@
+[
+  {
+    "model": "inventory.category",
+    "pk": 8,
+    "fields": {
+      "name": "Electrical",
+      "parent": null,
+      "lft": 1,
+      "rght": 10,
+      "tree_id": 1,
+      "level": 0
+    }
+  },
+  {
+    "model": "inventory.category",
+    "pk": 9,
+    "fields": {
+      "name": "Conduit fittings",
+      "parent": 8,
+      "lft": 2,
+      "rght": 7,
+      "tree_id": 1,
+      "level": 1
+    }
+  },
+  {
+    "model": "inventory.category",
+    "pk": 10,
+    "fields": {
+      "name": "Couplings",
+      "parent": 9,
+      "lft": 5,
+      "rght": 6,
+      "tree_id": 1,
+      "level": 2
+    }
+  },
+  {
+    "model": "inventory.category",
+    "pk": 11,
+    "fields": {
+      "name": "Connectors",
+      "parent": 9,
+      "lft": 3,
+      "rght": 4,
+      "tree_id": 1,
+      "level": 2
+    }
+  },
+  {
+    "model": "inventory.category",
+    "pk": 12,
+    "fields": {
+      "name": "Lighting",
+      "parent": 8,
+      "lft": 8,
+      "rght": 9,
+      "tree_id": 1,
+      "level": 1
+    }
+  },
+  {
+    "model": "inventory.category",
+    "pk": 13,
+    "fields": {
+      "name": "Jobsite tools",
+      "parent": null,
+      "lft": 1,
+      "rght": 2,
+      "tree_id": 2,
+      "level": 0
+    }
+  },
+  {
+    "model": "inventory.tag",
+    "pk": 1,
+    "fields": {
+      "name": "Outdoor"
+    }
+  },
+  {
+    "model": "inventory.tag",
+    "pk": 2,
+    "fields": {
+      "name": "Rechargeable"
+    }
+  },
+  {
+    "model": "inventory.tag",
+    "pk": 3,
+    "fields": {
+      "name": "Steel"
+    }
+  },
+  {
+    "model": "inventory.tag",
+    "pk": 4,
+    "fields": {
+      "name": "Compression"
+    }
+  },
+  {
+    "model": "inventory.tag",
+    "pk": 5,
+    "fields": {
+      "name": "Corrosion-resistant"
+    }
+  },
+  {
+    "model": "inventory.tag",
+    "pk": 6,
+    "fields": {
+      "name": "Aluminum"
+    }
+  },
+  {
+    "model": "inventory.tag",
+    "pk": 7,
+    "fields": {
+      "name": "Indoor"
+    }
+  },
+  {
+    "model": "inventory.tag",
+    "pk": 8,
+    "fields": {
+      "name": "Portable"
+    }
+  },
+  {
+    "model": "inventory.tag",
+    "pk": 9,
+    "fields": {
+      "name": "LED"
+    }
+  },
+  {
+    "model": "inventory.tag",
+    "pk": 10,
+    "fields": {
+      "name": "Insulated"
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 3,
+    "fields": {
+      "name": "Rainproof EMT coupling",
+      "description": "Steel compression coupling for outdoor conduit runs.",
+      "category": 10,
+      "stock": 32,
+      "tags": [
+        4,
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 4,
+    "fields": {
+      "name": "Zinc EMT coupling",
+      "description": "Corrosion-resistant compression coupling for damp service.",
+      "category": 10,
+      "stock": 12,
+      "tags": [
+        4,
+        5
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 5,
+    "fields": {
+      "name": "Stainless EMT coupling",
+      "description": "Stainless steel compression coupling for exposed conduit.",
+      "category": 10,
+      "stock": 4,
+      "tags": [
+        4,
+        5,
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 6,
+    "fields": {
+      "name": "Indoor EMT coupling",
+      "description": "Steel compression coupling for dry interior conduit.",
+      "category": 10,
+      "stock": 26,
+      "tags": [
+        4,
+        7,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 7,
+    "fields": {
+      "name": "Set-screw EMT coupling",
+      "description": "Steel set-screw coupling for joining conduit.",
+      "category": 10,
+      "stock": 50,
+      "tags": [
+        7,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 8,
+    "fields": {
+      "name": "Rigid aluminum coupling",
+      "description": "Threaded aluminum coupling for rigid conduit.",
+      "category": 10,
+      "stock": 14,
+      "tags": [
+        6,
+        1
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 9,
+    "fields": {
+      "name": "Rainproof box connector",
+      "description": "Steel compression connector for an outdoor enclosure.",
+      "category": 11,
+      "stock": 18,
+      "tags": [
+        4,
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 10,
+    "fields": {
+      "name": "Aluminum box connector",
+      "description": "Aluminum connector for an indoor junction box.",
+      "category": 11,
+      "stock": 10,
+      "tags": [
+        6,
+        7
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 11,
+    "fields": {
+      "name": "Insulated throat connector",
+      "description": "Steel connector with an insulated throat.",
+      "category": 11,
+      "stock": 0,
+      "tags": [
+        10,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 12,
+    "fields": {
+      "name": "Flexible conduit connector",
+      "description": "Corrosion-resistant connector for flexible conduit.",
+      "category": 11,
+      "stock": 22,
+      "tags": [
+        5,
+        1
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 13,
+    "fields": {
+      "name": "EMT locknut",
+      "description": "Steel locknut for a threaded fitting.",
+      "category": 9,
+      "stock": 90,
+      "tags": [
+        7,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 14,
+    "fields": {
+      "name": "Grounding bushing",
+      "description": "Insulated bushing for rigid conduit.",
+      "category": 9,
+      "stock": 11,
+      "tags": [
+        10,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 15,
+    "fields": {
+      "name": "Area work light",
+      "description": "Rechargeable LED work light for outdoor use.",
+      "category": 12,
+      "stock": 7,
+      "tags": [
+        9,
+        1,
+        8,
+        2
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 16,
+    "fields": {
+      "name": "Inspection lamp",
+      "description": "Portable rechargeable LED inspection lamp.",
+      "category": 12,
+      "stock": 9,
+      "tags": [
+        7,
+        9,
+        8,
+        2
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 17,
+    "fields": {
+      "name": "Tripod floodlight",
+      "description": "Corded outdoor LED floodlight with tripod.",
+      "category": 12,
+      "stock": 0,
+      "tags": [
+        9,
+        1
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 18,
+    "fields": {
+      "name": "Panel indicator",
+      "description": "Indoor LED indicator for an electrical panel.",
+      "category": 12,
+      "stock": 30,
+      "tags": [
+        7,
+        9
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 19,
+    "fields": {
+      "name": "Cable puller",
+      "description": "Portable steel cable puller for conduit installation.",
+      "category": 13,
+      "stock": 3,
+      "tags": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 20,
+    "fields": {
+      "name": "Cable crimper",
+      "description": "Rechargeable compression tool for cable terminals.",
+      "category": 13,
+      "stock": 2,
+      "tags": [
+        4,
+        8,
+        2
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 21,
+    "fields": {
+      "name": "Terminal driver",
+      "description": "Insulated hand driver for electrical terminals.",
+      "category": 13,
+      "stock": 16,
+      "tags": [
+        10,
+        8
+      ]
+    }
+  },
+  {
+    "model": "inventory.product",
+    "pk": 22,
+    "fields": {
+      "name": "Conduit level",
+      "description": "Aluminum level with magnetic base.",
+      "category": 13,
+      "stock": 8,
+      "tags": [
+        6,
+        8
+      ]
+    }
+  }
+]
