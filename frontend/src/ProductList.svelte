@@ -1,8 +1,8 @@
 <script>
-  let { products } = $props();
+  let { products, total } = $props();
 </script>
 
-<p role="status">{products.length} {products.length === 1 ? 'product' : 'products'}</p>
+<p role="status">{total} {total === 1 ? 'product' : 'products'}</p>
 {#if products.length}
   <ul>
     {#each products as product (product.id)}

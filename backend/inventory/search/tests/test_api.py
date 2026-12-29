@@ -30,8 +30,8 @@ class CatalogApiTests(TestCase):
         self.assertEqual(options(empty), [])
         self.assertEqual(self.client.get("/api/catalog/filters/", {"category": "abc"}).status_code, 400)
 
-    def test_listing_fetches_categories_and_tags_in_two_queries(self):
-        with self.assertNumQueries(2):
+    def test_listing_counts_and_fetches_page_with_tags(self):
+        with self.assertNumQueries(3):
             results = self.client.get("/api/products/").json()["results"]
 
         lamp = next(item for item in results if item["name"] == "Area work light")
@@ -41,6 +41,16 @@ class CatalogApiTests(TestCase):
             [tag["name"] for tag in lamp["tags"]],
             ["Outdoor", "Rechargeable", "LED", "Portable"],
         )
+
+    def test_pages_are_disjoint_and_out_of_range_clamps_to_last_page(self):
+        category = Category.objects.get(name="Lighting")
+        Product.objects.create(name="Extra lamp", category=category)
+        first = self.client.get("/api/products/").json()
+        last = self.client.get("/api/products/", {"page": 99}).json()
+        self.assertEqual((first["total"], first["pages"], len(first["results"])), (21, 2, 20))
+        self.assertEqual((last["page"], len(last["results"])), (2, 1))
+        self.assertNotIn(last["results"][0]["id"], [item["id"] for item in first["results"]])
+        self.assertEqual(self.client.get("/api/products/", {"page": 0}).status_code, 400)
 
     def test_category_includes_direct_and_nested_products(self):
         category = Category.objects.get(name="Conduit fittings")
@@ -118,4 +128,4 @@ class CatalogApiTests(TestCase):
         for query in ({"tag_group": "1,"}, {"category": "-1"}):
             with self.subTest(query=query):
                 self.assertEqual(self.client.get("/api/products/", query).status_code, 400)
-        self.assertEqual(self.client.get("/api/products/", {"q": "unmatchable"}).json(), {"results": []})
+        self.assertEqual(self.client.get("/api/products/", {"q": "unmatchable"}).json()["results"], [])

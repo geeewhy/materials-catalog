@@ -2,6 +2,7 @@ from django.http import JsonResponse
 from django.views.decorators.http import require_GET
 
 from api.errors import handle_validation_errors
+from api.pagination import InvalidPageNumber, paginate
 from inventory.models import Category, Product, Tag
 
 from .criteria import InvalidFilterId, SearchCriteria, SearchTermTooShort, parse_id
@@ -10,6 +11,7 @@ from .repository import in_category, matching_products
 
 SEARCH_VALIDATION_ERRORS = {
     InvalidFilterId: {},
+    InvalidPageNumber: {"field": "page", "code": "invalid_page"},
     SearchTermTooShort: {"code": "search_term_too_short", "field": "q"},
 }
 
@@ -44,4 +46,10 @@ def product_summary(product):
 def products(request):
     criteria = SearchCriteria.from_params(request.GET)
     matches = matching_products(Product.objects.all(), criteria)
-    return JsonResponse({"results": [product_summary(product) for product in matches]})
+    page = paginate(matches, request.GET.get("page", "1"))
+    return JsonResponse({
+        "results": [product_summary(product) for product in page],
+        "page": page.number,
+        "pages": page.paginator.num_pages,
+        "total": page.paginator.count,
+    })

@@ -6,7 +6,7 @@
 
   const params = new URLSearchParams(window.location.search);
   let catalog = $state(null);
-  let products = $state([]);
+  let result = $state(null);
   let error = $state('');
 
   let loading = $state(true);
@@ -15,6 +15,18 @@
   let request;
 
   function filter(query) {
+    if (!previous && params.has('page')) query.set('page', params.get('page'));
+    load(query);
+  }
+
+  function changePage(number) {
+    const query = new URLSearchParams(previous);
+    if (number === 1) query.delete('page');
+    else query.set('page', number);
+    load(query);
+  }
+
+  function load(query) {
     if (previous?.toString() === query.toString()) return;
     const typing = previous && query.get('q') !== previous.get('q') &&
       query.get('category') === previous.get('category') &&
@@ -32,7 +44,7 @@
     timer = setTimeout(async () => {
       try {
         const page = await getJSON('/api/products/?' + query, signal);
-        if (!signal.aborted) products = page.results;
+        if (!signal.aborted) result = page;
       } catch (cause) {
         if (!signal.aborted) error = cause.message;
       } finally {
@@ -63,7 +75,14 @@
   {#if error}
     <p role="alert">{error} <a href="/">Reset</a></p>
   {:else if !loading}
-    <ProductList {products} />
+    <ProductList products={result.results} total={result.total} />
+    {#if result.pages > 1}
+      <nav aria-label="Result pages">
+        <button disabled={result.page === 1} onclick={() => changePage(result.page - 1)}>Previous</button>
+        Page {result.page} of {result.pages}
+        <button disabled={result.page === result.pages} onclick={() => changePage(result.page + 1)}>Next</button>
+      </nav>
+    {/if}
   {:else}
     <p role="status">Loading catalog…</p>
   {/if}
