@@ -12,10 +12,6 @@ Open the [catalog](http://localhost:15173/) or [Django admin](http://localhost:1
 
 To override local defaults, copy `.env.example` to `.env`, edit it, and rerun Compose. PostgreSQL uses its database name, user, and password when it first initializes the data directory.
 
-## Observability
-
-`GET /api/status/` checks database readiness. Run `docker compose logs -f backend` for JSON request logs with the method, route template, HTTP status, and duration in milliseconds. Query strings are omitted.
-
 ## Seed data
 
 Run once on a fresh database, before editing products in admin:
@@ -25,6 +21,10 @@ docker compose exec backend python manage.py loaddata sample_catalog
 ```
 
 The fixture contains 6 categories, 10 tags, and 100 products entered through admin.
+
+## Observability
+
+`GET /api/status/` checks database readiness. Run `docker compose logs -f backend` for JSON request logs with the method, route template, HTTP status, and duration in milliseconds. Query strings are omitted.
 
 ## Tests
 
@@ -45,5 +45,7 @@ Codex generated the Docker setup, Django models and admin, PostgreSQL search que
 - I chose nested-set categories so buyers can browse a material family across manufacturers. This favors frequent browsing when the category structure changes infrequently.
 - I added a stock count so a workflow can find products on hand while the storefront shows the full catalog.
 - I chose PostgreSQL full-text search to rank results by relevance and asked for prefix matching so typing `connect` finds `connector`.
-- I kept the Svelte UI minimal so buyers can refine a search on one page. Results update as they type, tag choices follow the selected category, and grouped tags let buyers express alternatives.
+- I chose AND within a tag group and OR between groups so buyers can specify alternatives.
+- I kept the Svelte UI minimal so buyers can refine a search on one page. Results update as they type, tag choices follow the selected category, and more products load as they scroll.
+- I capped each response at 20 products to bound the data loaded per request. I also moved local admin provisioning to startup so opening admin only requires a maintainer lookup.
 - I chose Docker Compose so the app runs with one command and asked for separate model, filter, and API tests so failures are easier to trace.
