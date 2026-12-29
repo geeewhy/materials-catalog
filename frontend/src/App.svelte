@@ -1,5 +1,6 @@
 <script>
   import { onMount, onDestroy } from 'svelte';
+  import { getJSON, filterOptions } from './catalog.js';
   import SearchForm from './SearchForm.svelte';
   import ProductList from './ProductList.svelte';
 
@@ -12,12 +13,6 @@
   let previous;
   let timer;
   let request;
-
-  async function getJSON(url, signal) {
-    const response = await fetch(url, { signal });
-    if (!response.ok) throw new Error('Could not load the catalog. Check your filters and try again.');
-    return response.json();
-  }
 
   function filter(query) {
     if (previous?.toString() === query.toString()) return;
@@ -48,7 +43,7 @@
 
   onMount(async () => {
     try {
-      catalog = await getJSON('/api/catalog/filters/');
+      catalog = await filterOptions(params.get('category'));
     } catch (cause) {
       error = cause.message;
     }

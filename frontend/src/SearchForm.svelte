@@ -1,13 +1,40 @@
 <script>
+  import { filterOptions } from './catalog.js';
   import { untrack } from 'svelte';
 
   let { catalog, params, onfilter } = $props();
   let description = $state(untrack(() => params.get('q') ?? ''));
   let categoryId = $state(untrack(() => params.get('category') ?? ''));
+  let tags = $state(untrack(() => catalog.tags));
+  let loadedCategory = $state(untrack(() => categoryId));
+  let tagError = $state('');
+
+  function availableGroups(groups, options) {
+    const ids = new Set(options.map(tag => String(tag.id)));
+    const kept = groups.map(group => group.filter(id => ids.has(id))).filter(group => group.length);
+    return kept.length ? kept : [[]];
+  }
+
   let groups = $state(untrack(() => {
     const selected = params.getAll('tag_group').map(group => group.split(','));
-    return selected.length ? selected : [[]];
+    return availableGroups(selected, tags);
   }));
+
+  $effect(() => {
+    const category = categoryId;
+    tagError = '';
+    if (category === loadedCategory) return;
+    const request = new AbortController();
+    filterOptions(category, request.signal).then(options => {
+      if (request.signal.aborted) return;
+      tags = options.tags;
+      groups = availableGroups(groups, tags);
+      loadedCategory = category;
+    }).catch(error => {
+      if (!request.signal.aborted) tagError = error.message;
+    });
+    return () => request.abort();
+  });
 
   function categoryPath(category) {
     const names = [category.name];
@@ -19,6 +46,7 @@
   }
 
   $effect(() => {
+    if (categoryId !== loadedCategory) return;
     const query = new URLSearchParams();
     if (description.trim()) query.set('q', description.trim());
     if (categoryId) query.set('category', categoryId);
@@ -45,18 +73,26 @@
       {/each}
     </select>
   </label>
-  {#each groups as _, index}
-    <fieldset>
-      <legend>{index ? 'Or match all of these tags' : 'Match all selected tags'}</legend>
-      {#each catalog.tags as tag}
-        <label><input type="checkbox" bind:group={groups[index]} value={String(tag.id)} />{tag.name}</label>
-      {/each}
-      {#if index > 0}
-        <button type="button" onclick={() => groups.splice(index, 1)}>Remove alternative</button>
-      {/if}
-    </fieldset>
-  {/each}
-  <button type="button" onclick={() => groups.push([])}>Add alternative</button>
+  {#if tagError}
+    <p role="alert">{tagError}</p>
+  {:else if categoryId !== loadedCategory}
+    <p role="status">Loading tags…</p>
+  {:else if tags.length}
+    {#each groups as _, index}
+      <fieldset>
+        <legend>{index ? 'Or match all of these tags' : 'Match all selected tags'}</legend>
+        {#each tags as tag}
+          <label><input type="checkbox" bind:group={groups[index]} value={String(tag.id)} />{tag.name}</label>
+        {/each}
+        {#if index > 0}
+          <button type="button" onclick={() => groups.splice(index, 1)}>Remove alternative</button>
+        {/if}
+      </fieldset>
+    {/each}
+    <button type="button" onclick={() => groups.push([])}>Add alternative</button>
+  {:else}
+    <p>No tags in this category.</p>
+  {/if}
   <button type="button" onclick={clear}>Clear</button>
 </form>
 
