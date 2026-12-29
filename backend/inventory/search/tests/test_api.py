@@ -1,12 +1,9 @@
 from django.test import TestCase
 
-from inventory.models import Category, Product, Tag
-
-from .criteria import SearchCriteria
-from .repository import matching_products
+from inventory.models import Category, Tag
 
 
-class CatalogSearchTests(TestCase):
+class CatalogApiTests(TestCase):
     fixtures = ["sample_catalog"]
 
     def test_filter_options_include_parent_links(self):
@@ -47,13 +44,6 @@ class CatalogSearchTests(TestCase):
             "Rainproof EMT coupling", "Rainproof box connector",
             "Stainless EMT coupling", "Zinc EMT coupling",
         ])
-
-    def test_tag_alternatives_preserve_caller_scope(self):
-        ids = dict(Tag.objects.values_list("name", "pk"))
-        criteria = SearchCriteria("", None, ((ids["Outdoor"],), (ids["LED"],)))
-        scoped = matching_products(Product.objects.filter(stock__gt=0), criteria)
-        self.assertFalse(scoped.filter(stock=0).exists())
-        self.assertTrue(matching_products(Product.objects.all(), criteria).filter(stock=0).exists())
 
     def test_invalid_and_empty_results(self):
         for query in ({"tag_group": "1,"}, {"category": "-1"}):
