@@ -75,13 +75,11 @@
   </label>
   {#if tagError}
     <p role="alert">{tagError}</p>
-  {:else if categoryId !== loadedCategory}
-    <p role="status">Loading tags…</p>
   {:else if tags.length}
     {#each groups as _, index}
-      <fieldset>
+      <fieldset aria-busy={categoryId !== loadedCategory}>
         <legend>{index ? 'Or match all of these tags' : 'Match all selected tags'}</legend>
-        {#each tags as tag}
+        {#each tags as tag (tag.id)}
           <label><input type="checkbox" bind:group={groups[index]} value={String(tag.id)} />{tag.name}</label>
         {/each}
         {#if index > 0}
