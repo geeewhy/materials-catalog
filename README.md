@@ -10,6 +10,8 @@ docker compose up --build --wait
 
 Open the [catalog](http://localhost:15173/) or [Django admin](http://localhost:15173/admin/). Local admin opens as a catalog maintainer. Stop the app with `docker compose down`.
 
+To override local defaults, copy `.env.example` to `.env`, edit it, and rerun Compose. PostgreSQL uses its database name, user, and password when it first initializes the data directory.
+
 ## Seed data
 
 Run once on a fresh database, before editing products in admin:

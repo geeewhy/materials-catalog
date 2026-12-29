@@ -1,7 +1,7 @@
 import os
 
-SECRET_KEY = "django-insecure-local-development-only"
-DEBUG = True
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
+DEBUG = os.environ.get("DJANGO_DEBUG") == "1"
 ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
 ROOT_URLCONF = "config.urls"
 INSTALLED_APPS = [
