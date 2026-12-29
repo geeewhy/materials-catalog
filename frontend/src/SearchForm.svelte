@@ -1,7 +1,11 @@
 <script>
+  import { untrack } from 'svelte';
+
   let { catalog, params } = $props();
-  const initialGroups = params.getAll('tag_group').map(group => group.split(','));
-  let groups = $state(initialGroups.length ? initialGroups : [[]]);
+  let groups = $state(untrack(() => {
+    const selected = params.getAll('tag_group').map(group => group.split(','));
+    return selected.length ? selected : [[]];
+  }));
 
   function categoryPath(category) {
     const names = [category.name];
