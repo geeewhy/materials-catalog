@@ -5,11 +5,12 @@ from api.errors import handle_validation_errors
 from api.pagination import InvalidPageNumber, paginate
 from inventory.models import Category, Product, Tag
 
-from .criteria import InvalidFilterId, SearchCriteria, SearchTermTooShort, parse_id
+from .criteria import FilterBudgetExceeded, InvalidFilterId, SearchCriteria, SearchTermTooShort, parse_id
 from .repository import in_category, matching_products
 
 
 SEARCH_VALIDATION_ERRORS = {
+    FilterBudgetExceeded: {"code": "filter_budget_exceeded"},
     InvalidFilterId: {},
     InvalidPageNumber: {"field": "page", "code": "invalid_page"},
     SearchTermTooShort: {"code": "search_term_too_short", "field": "q"},

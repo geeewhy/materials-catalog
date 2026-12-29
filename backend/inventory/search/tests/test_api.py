@@ -111,6 +111,23 @@ class CatalogApiTests(TestCase):
 
         self.assertEqual([item["name"] for item in results], ["Zulu", "Alpha", "Beta"])
 
+    def test_filter_budget_counts_ids_across_groups_and_category(self):
+        groups = ["1,2,3,4,5", "6,7,8,9,10"]
+        self.assertEqual(self.client.get("/api/products/", {"tag_group": groups}).status_code, 200)
+        for params in [
+            {"category": "1", "tag_group": groups},
+            {"tag_group": ["1"] * 11},
+            {"tag_group": ",".join(["1"] * 11)},
+        ]:
+            with self.subTest(params=params), self.assertNumQueries(0):
+                response = self.client.get("/api/products/", params)
+                self.assertEqual(response.status_code, 400)
+                self.assertEqual(response.json()["code"], "filter_budget_exceeded")
+
+    def test_filter_budget_excludes_description_and_page(self):
+        params = {"q": "steel", "page": "1", "category": "1", "tag_group": "1,2,3,4,5,6,7,8,9"}
+        self.assertEqual(self.client.get("/api/products/", params).status_code, 200)
+
     def test_minimum_description_length(self):
         for term in ["x", " ab "]:
             with self.subTest(term=term):

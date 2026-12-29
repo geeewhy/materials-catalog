@@ -22,6 +22,8 @@ docker compose exec backend python manage.py loaddata sample_catalog
 
 The fixture contains 6 categories, 10 tags, and 100 products entered through admin.
 
+Product search accepts up to 10 filter IDs per request. The category ID and each submitted tag ID count toward the limit, including repeated tags across groups.
+
 ## Observability
 
 `GET /api/status/` checks database readiness. Run `docker compose logs -f backend` for JSON request logs with the method, route template, HTTP status, and duration in milliseconds. Query strings are omitted.

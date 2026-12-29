@@ -1,9 +1,15 @@
 from dataclasses import dataclass
 
+MAX_FILTER_IDS = 10
+
 
 class SearchTermTooShort(ValueError):
     def __init__(self):
         super().__init__("Enter at least 3 characters to search descriptions.")
+
+
+class FilterBudgetExceeded(ValueError):
+    pass
 
 
 class InvalidFilterId(ValueError):
@@ -31,7 +37,14 @@ class SearchCriteria:
         if description and len(description) < 3:
             raise SearchTermTooShort()
         category = params.get("category")
+        raw_groups = params.getlist("tag_group")
+        id_count = int(category is not None)
+        for raw in raw_groups:
+            id_count += raw.count(",") + 1
+            if id_count > MAX_FILTER_IDS:
+                raise FilterBudgetExceeded(f"Use at most {MAX_FILTER_IDS} filter IDs across category and tag groups.")
+
         groups = []
-        for raw in params.getlist("tag_group"):
+        for raw in raw_groups:
             groups.append(tuple(dict.fromkeys(parse_id(item) for item in raw.split(","))))
         return cls(description, parse_id(category) if category is not None else None, tuple(groups))
