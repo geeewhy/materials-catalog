@@ -2,6 +2,7 @@
   import { onMount, onDestroy } from 'svelte';
   import { getJSON, filterOptions } from './catalog.js';
   import SearchForm from './SearchForm.svelte';
+  import ScrollLoader from './ScrollLoader.svelte';
   import ProductList from './ProductList.svelte';
 
   const params = new URLSearchParams(window.location.search);
@@ -14,19 +15,30 @@
   let timer;
   let request;
 
-  function filter(query) {
-    if (!previous && params.has('page')) query.set('page', params.get('page'));
-    load(query);
-  }
+  let loadingMore = $state(false);
+  let moreError = $state('');
 
-  function changePage(number) {
+  async function loadMore() {
+    if (loading || loadingMore || !result || result.page >= result.pages) return;
+    const { signal } = request;
     const query = new URLSearchParams(previous);
-    if (number === 1) query.delete('page');
-    else query.set('page', number);
-    load(query);
+    query.set('page', result.page + 1);
+    loadingMore = true;
+    moreError = '';
+    try {
+      const next = await getJSON('/api/products/?' + query, signal);
+      if (signal.aborted) return;
+      const existing = new Set(result.results.map(product => product.id));
+      const additions = next.results.filter(product => !existing.has(product.id));
+      result = { ...next, results: [...result.results, ...additions] };
+    } catch (cause) {
+      if (!signal.aborted) moreError = cause.message;
+    } finally {
+      if (!signal.aborted) loadingMore = false;
+    }
   }
 
-  function load(query) {
+  function filter(query) {
     if (previous?.toString() === query.toString()) return;
     const typing = previous && query.get('q') !== previous.get('q') &&
       query.get('category') === previous.get('category') &&
@@ -39,6 +51,9 @@
     request?.abort();
     request = new AbortController();
     loading = true;
+    loadingMore = false;
+    moreError = '';
+    result = null;
     error = '';
     const { signal } = request;
     timer = setTimeout(async () => {
@@ -76,12 +91,14 @@
     <p role="alert">{error} <a href="/">Reset</a></p>
   {:else if !loading}
     <ProductList products={result.results} total={result.total} />
-    {#if result.pages > 1}
-      <nav aria-label="Result pages">
-        <button disabled={result.page === 1} onclick={() => changePage(result.page - 1)}>Previous</button>
-        Page {result.page} of {result.pages}
-        <button disabled={result.page === result.pages} onclick={() => changePage(result.page + 1)}>Next</button>
-      </nav>
+    {#if result.page < result.pages}
+      {#if moreError}
+        <p role="alert">{moreError} <button onclick={loadMore}>Retry</button></p>
+      {:else if loadingMore}
+        <p role="status">Loading more products…</p>
+      {:else}
+        <ScrollLoader onloadmore={loadMore} />
+      {/if}
     {/if}
   {:else}
     <p role="status">Loading catalog…</p>
