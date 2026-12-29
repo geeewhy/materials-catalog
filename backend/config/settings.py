@@ -32,7 +32,8 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
-if DEBUG and os.environ.get("LOCAL_ADMIN_PASSTHROUGH") == "1":
+LOCAL_ADMIN_PASSTHROUGH = DEBUG and os.environ.get("LOCAL_ADMIN_PASSTHROUGH") == "1"
+if LOCAL_ADMIN_PASSTHROUGH:
     MIDDLEWARE.append("config.local_admin.LocalCatalogAdmin")
 
 TEMPLATES = [{

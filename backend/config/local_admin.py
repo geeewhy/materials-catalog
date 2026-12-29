@@ -1,27 +1,21 @@
 from django.contrib.auth import get_user_model
-from django.contrib.auth.models import Permission
-from django.db import transaction
 from django.http import HttpResponseForbidden
+
+MAINTAINER_USERNAME = "local-catalog-maintainer"
+
+
+def is_local_maintainer(user):
+    return user.is_active and user.is_staff and not user.is_superuser and not user.has_usable_password()
 
 
 class LocalCatalogAdmin:
-    """Supply a catalog maintainer on local admin requests when enabled in Compose."""
-
     def __init__(self, get_response):
         self.get_response = get_response
 
     def __call__(self, request):
         if request.path_info.startswith("/admin/") and request.user.is_anonymous:
-            with transaction.atomic():
-                user, _ = get_user_model().objects.get_or_create(
-                    username="local-catalog-maintainer",
-                    defaults={"is_staff": True, "password": "!"},
-                )
-                if not user.is_active or not user.is_staff or user.is_superuser or user.has_usable_password():
-                    return HttpResponseForbidden("Local maintainer account is unavailable.")
-                missing = Permission.objects.filter(content_type__app_label="inventory").exclude(
-                    pk__in=user.user_permissions.values("pk")
-                )
-                user.user_permissions.add(*missing)
+            user = get_user_model().objects.filter(username=MAINTAINER_USERNAME).first()
+            if user is None or not is_local_maintainer(user):
+                return HttpResponseForbidden("Local maintainer account is unavailable.")
             request.user = user
         return self.get_response(request)
