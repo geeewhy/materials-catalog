@@ -1,7 +1,9 @@
 <script>
   import { untrack } from 'svelte';
 
-  let { catalog, params } = $props();
+  let { catalog, params, onfilter } = $props();
+  let description = $state(untrack(() => params.get('q') ?? ''));
+  let categoryId = $state(untrack(() => params.get('category') ?? ''));
   let groups = $state(untrack(() => {
     const selected = params.getAll('tag_group').map(group => group.split(','));
     return selected.length ? selected : [[]];
@@ -16,28 +18,30 @@
     return names.join(' / ');
   }
 
-  function apply(event) {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
+  $effect(() => {
     const query = new URLSearchParams();
-    for (const key of ['q', 'category']) {
-      const value = data.get(key).trim();
-      if (value) query.set(key, value);
-    }
+    if (description.trim()) query.set('q', description.trim());
+    if (categoryId) query.set('category', categoryId);
     for (const group of groups) {
       if (group.length) query.append('tag_group', group.join(','));
     }
-    window.location.search = query.toString();
+    untrack(() => onfilter(query));
+  });
+
+  function clear() {
+    description = '';
+    categoryId = '';
+    groups = [[]];
   }
 </script>
 
-<form onsubmit={apply}>
-  <label>Description <input name="q" type="search" value={params.get('q') ?? ''} /></label>
+<form onsubmit={event => event.preventDefault()}>
+  <label>Description <input name="q" type="search" bind:value={description} /></label>
   <label>Category
-    <select name="category">
+    <select name="category" bind:value={categoryId}>
       <option value="">All categories</option>
       {#each catalog.categories as category}
-        <option value={category.id} selected={String(category.id) === params.get('category')}>{categoryPath(category)}</option>
+        <option value={String(category.id)}>{categoryPath(category)}</option>
       {/each}
     </select>
   </label>
@@ -53,8 +57,7 @@
     </fieldset>
   {/each}
   <button type="button" onclick={() => groups.push([])}>Add alternative</button>
-  <button type="submit">Search</button>
-  <a href="/">Clear</a>
+  <button type="button" onclick={clear}>Clear</button>
 </form>
 
 <style>
