@@ -9,7 +9,21 @@ INSTALLED_APPS = [
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles",
     "mptt", "inventory",
 ]
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "stdout": {"class": "logging.StreamHandler", "stream": "ext://sys.stdout"},
+        "quiet": {"class": "logging.NullHandler"},
+    },
+    "loggers": {
+        "catalog.requests": {"handlers": ["stdout"], "level": "INFO", "propagate": False},
+        "django.server": {"handlers": ["quiet"], "propagate": False},
+    },
+}
+
 MIDDLEWARE = [
+    "config.request_logging.log_request",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",

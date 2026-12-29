@@ -12,6 +12,10 @@ Open the [catalog](http://localhost:15173/) or [Django admin](http://localhost:1
 
 To override local defaults, copy `.env.example` to `.env`, edit it, and rerun Compose. PostgreSQL uses its database name, user, and password when it first initializes the data directory.
 
+## Observability
+
+`GET /api/status/` checks database readiness. Run `docker compose logs -f backend` for JSON request logs with the method, route template, HTTP status, and duration in milliseconds. Query strings are omitted.
+
 ## Seed data
 
 Run once on a fresh database, before editing products in admin:
