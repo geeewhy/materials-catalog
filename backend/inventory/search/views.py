@@ -12,7 +12,7 @@ from .repository import in_category, matching_products
 SEARCH_VALIDATION_ERRORS = {
     FilterBudgetExceeded: {"code": "filter_budget_exceeded"},
     InvalidFilterId: {},
-    InvalidPageNumber: {"field": "page", "code": "invalid_page"},
+    InvalidPageNumber: {"code": "invalid_page", "field": "page"},
     SearchTermTooShort: {"code": "search_term_too_short", "field": "q"},
 }
 
